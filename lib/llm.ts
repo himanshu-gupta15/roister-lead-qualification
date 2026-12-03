@@ -79,10 +79,10 @@ verdict must be "fit" or "no_fit". reason is one short sentence (max ~20 words) 
 async function classify(
   instructions: string,
   items: { id: string; text: string }[],
-  mock: (text: string) => Classification["verdict"],
+  mock: (text: string) => Omit<Classification, "id">,
 ): Promise<Classification[]> {
   if (useMock()) {
-    return items.map((it) => ({ id: it.id, verdict: mock(it.text), reason: "mock classifier" }));
+    return items.map((it) => ({ id: it.id, ...mock(it.text) }));
   }
   const body = items.map((it) => `### id: ${it.id}\n${it.text}`).join("\n\n");
   const out = await structured(`${instructions}\n\n${OUTPUT_RULES}`, body, BatchSchema, 16000);
@@ -109,16 +109,22 @@ function mockPrompts(icpText: string) {
   };
 }
 
-function mockCompany(text: string): Verdict {
+function mockCompany(text: string): Omit<Classification, "id"> {
   const t = text.toLowerCase();
-  const sizeOk = /employees: (51-200|201-500|11-50)/.test(t);
-  const geoOk = /(united states|canada|europe|united kingdom|germany|france)/.test(t);
-  return sizeOk && geoOk ? "fit" : "no_fit";
+  const size = t.match(/employees: ([\d,+-]+)/)?.[1];
+  const sizeOk = !!size && ["11-50", "51-200", "201-500"].includes(size);
+  const geoOk = /(united states|canada|europe|united kingdom|germany|france|netherlands|ireland)/.test(t);
+  if (t.includes("no firmographic data")) return { verdict: "no_fit", reason: "Not enough company data to judge" };
+  if (!sizeOk) return { verdict: "no_fit", reason: `Headcount ${size ?? "unknown"} is outside the target range` };
+  if (!geoOk) return { verdict: "no_fit", reason: "Located outside North America / Europe" };
+  return { verdict: "fit", reason: `Headcount ${size} in a target region` };
 }
 
-function mockTitle(text: string): Verdict {
+function mockTitle(text: string): Omit<Classification, "id"> {
   const t = text.toLowerCase();
   const fn = /(sales|marketing|strategy|revenue|business development)/.test(t);
   const level = /(chief|vp|vice president|director|head|manager|cmo|cro)/.test(t);
-  return fn && level ? "fit" : "no_fit";
+  if (!fn) return { verdict: "no_fit", reason: "Not a sales, marketing or strategy role" };
+  if (!level) return { verdict: "no_fit", reason: "Not a decision-making level" };
+  return { verdict: "fit", reason: "Sales / marketing / strategy leadership role" };
 }

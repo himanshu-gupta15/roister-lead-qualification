@@ -1,0 +1,59 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1154 >>
+stream
+BT
+/F1 11 Tf
+14 TL
+50 790 Td
+(Demo Co - Ideal Customer Profile \(fictional\)) Tj
+T* () Tj
+T* (ICP SUMMARY) Tj
+T* (Company: Demo Co, an outbound sales automation platform for B2B teams.) Tj
+T* (Best-fit segments: Market Research & Consulting Firms, SaaS Companies, Marketing Agencies.) Tj
+T* () Tj
+T* (SEGMENT: Market Research & Consulting Firms) Tj
+T* (Description: Firms offering market insights, research and consulting services.) Tj
+T* (Industry: Professional Services. Niche: Consulting. Sub-niche: Market Research & Consulting.) Tj
+T* (Pains: High SDR costs; manual lead qualification; low-quality leads.) Tj
+T* () Tj
+T* (FIRMOGRAPHICS) Tj
+T* (Headcount: 51-100, 101-200) Tj
+T* (Target location: North America, Europe) Tj
+T* () Tj
+T* (DECISION MAKERS) Tj
+T* (Primary buyer titles: Chief Marketing Officer, Director of Sales) Tj
+T* (Secondary buyer titles: VP of Strategy, Sales Manager) Tj
+T* () Tj
+T* (SIGNALS) Tj
+T* (Positive: goal to cut costs; expanding sales efforts.) Tj
+T* (Negative: growing in-house SDR team; recently moved to a new platform.) Tj
+T* (Disqualifying: no budget for tech investments; relies solely on inbound marketing.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001447 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1517
+%%EOF

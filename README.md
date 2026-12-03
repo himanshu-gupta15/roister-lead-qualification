@@ -27,6 +27,17 @@ npm run build     # production build
 
 If you just want to click through the flow without an API key, set `LLM_PROVIDER=mock`. That swaps the LLM for simple keyword rules, so only use it for testing.
 
+### Demo data
+
+`sample-data/` holds a fictional leads CSV (415 rows, same 49 columns as the real export) and a one-page ICP PDF. You can upload them through **Create Campaign** to try the app. The CSV includes rows for each check: blank, malformed and duplicate emails, personal emails, a domain mismatch, a different TLD, name prefixes and emoji, and company suffixes and taglines.
+
+```bash
+npm run data:generate   # rebuild sample-data/ (deterministic)
+npm run db:seed         # load two completed demo campaigns into the database
+```
+
+The seed script runs the real pipeline with the offline classifier and hand-written prompts, so it needs no API key. Re-running it replaces the earlier demo campaigns (any campaign named `Demo – …`).
+
 ### Environment variables
 
 | Variable | Required | Description |
