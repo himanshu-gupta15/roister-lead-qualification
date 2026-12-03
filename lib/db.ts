@@ -8,12 +8,8 @@ declare global {
 function createPool() {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("DATABASE_URL is not set");
-  const isLocal = /localhost|127\.0\.0\.1/.test(url);
-  return new Pool({
-    connectionString: url,
-    ssl: isLocal ? undefined : { rejectUnauthorized: false },
-    max: 5,
-  });
+  // SSL is controlled by the connection string (Neon URLs include sslmode=require)
+  return new Pool({ connectionString: url, max: 5 });
 }
 
 export function pool() {
